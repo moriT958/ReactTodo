@@ -1,0 +1,122 @@
+/* ===================================
+   Task Form Styling
+   =================================== */
+
+.todoForm {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-5);
+
+  /* Styling */
+  background: var(--gray-50);
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-md);
+
+  /* Elevation */
+  box-shadow: var(--elevation-1);
+
+  /* Transitions */
+  transition: box-shadow var(--transition-base),
+              border-color var(--transition-base);
+}
+
+.todoForm:focus-within {
+  border-color: var(--gray-500);
+  box-shadow: var(--elevation-2);
+}
+
+/* Input Field */
+.todoInput {
+  flex: 1;
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-base);
+  font-family: var(--font-family-base);
+  color: var(--gray-900);
+  background: white;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius-sm);
+  outline: none;
+
+  /* Transitions */
+  transition: border-color var(--transition-fast),
+              box-shadow var(--transition-fast);
+}
+
+.todoInput::placeholder {
+  color: var(--gray-500);
+}
+
+.todoInput:hover {
+  border-color: var(--gray-400);
+}
+
+.todoInput:focus {
+  border-color: var(--accent-focus);
+  box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+}
+
+/* Dark Mode Input Styling */
+@media (prefers-color-scheme: dark) {
+  .todoInput {
+    background: var(--gray-200);
+    border-color: var(--gray-400);
+  }
+
+  .todoInput:focus {
+    box-shadow: 0 0 0 3px rgba(144, 202, 249, 0.2);
+  }
+}
+
+/* Submit Button */
+.todoForm button[type="submit"] {
+  padding: var(--space-2) var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  color: white;
+  background: var(--accent-primary);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+
+  /* Material Elevation */
+  box-shadow: var(--elevation-1);
+
+  /* Transitions */
+  transition: background var(--transition-fast),
+              box-shadow var(--transition-fast),
+              transform var(--transition-fast);
+}
+
+.todoForm button[type="submit"]:hover {
+  background: var(--accent-hover);
+  box-shadow: var(--elevation-3);
+  transform: translateY(-1px);
+}
+
+.todoForm button[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: var(--elevation-1);
+}
+
+.todoForm button[type="submit"]:focus-visible {
+  outline: 2px solid var(--accent-focus);
+  outline-offset: 2px;
+}
+
+/* ===================================
+   Responsive Design
+   =================================== */
+
+/* Mobile */
+@media (max-width: 640px) {
+  .todoForm {
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .todoForm button[type="submit"] {
+    width: 100%;
+  }
+}
