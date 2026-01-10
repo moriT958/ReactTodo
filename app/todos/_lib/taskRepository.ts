@@ -7,19 +7,13 @@ export type Task = {
   updatedAt: number;
 };
 
-// タスクのステータス
-export type TaskStatus =
-  | "Todo" // 未着手
-  | "Completed"; // 完了
+export type TaskStatus = "Todo" | "Completed";
 
 // task model repository
 export type TaskRepository = {
-  // 全てのタスクを取得
   getAll(): Promise<Task[]>;
-  // タスクを新規作成
+  getById(id: string): Promise<Task | null>;
   create(title: string): Promise<Task>;
-  // タスクを編集
   update(id: string, updates: Partial<Task>): Promise<Task>;
-  // タスクを削除
   delete(id: string): Promise<void>;
 };

@@ -1,11 +1,12 @@
+"use client";
+
 import { useEffect, useState } from "react";
-import type { Task, TaskRepository } from "./lib/taskRepository";
+import type { Task, TaskRepository } from "./taskRepository";
 
 export const useTasks = (repository: TaskRepository) => {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // TaskRepository の副作用
   useEffect(() => {
     const loadTasks = async () => {
       try {
@@ -19,9 +20,8 @@ export const useTasks = (repository: TaskRepository) => {
     };
 
     loadTasks();
-  }, [repository]); // repository を依存配列に設定
+  }, [repository]);
 
-  // タスクを追加するフック
   const addTask = async (title: string) => {
     try {
       const newTask = await repository.create(title);
@@ -31,19 +31,17 @@ export const useTasks = (repository: TaskRepository) => {
     }
   };
 
-  // タスクのタイトルを編集するフック
   const updateTitle = async (id: string, updates: Partial<Task>) => {
     try {
       const updatedTask = await repository.update(id, updates);
       setTasks((prev) =>
-        prev.map((task) => (task.id === id ? updatedTask : task)),
+        prev.map((task) => (task.id === id ? updatedTask : task))
       );
     } catch (err) {
       console.error(err);
     }
   };
 
-  // タスクの完了・未完了を変更するフック
   const toggleTaskState = async (id: string) => {
     try {
       const task = tasks.find((t) => t.id === id);
@@ -52,17 +50,15 @@ export const useTasks = (repository: TaskRepository) => {
       }
       const newStatus = task.status === "Todo" ? "Completed" : "Todo";
 
-      // API 呼び出しの前に UI を更新
       setTasks((prev) =>
         prev.map((t) =>
-          t.id === id ? { ...t, status: newStatus, updatedAt: Date.now() } : t,
-        ),
+          t.id === id ? { ...t, status: newStatus, updatedAt: Date.now() } : t
+        )
       );
 
       await repository.update(id, { status: newStatus });
     } catch (err) {
       console.error(err);
-      // エラー時はロールバック
       try {
         const loadedTasks = await repository.getAll();
         setTasks(loadedTasks);
@@ -72,7 +68,6 @@ export const useTasks = (repository: TaskRepository) => {
     }
   };
 
-  // タスクを削除するフック
   const deleteTask = async (id: string) => {
     try {
       await repository.delete(id);
@@ -90,4 +85,26 @@ export const useTasks = (repository: TaskRepository) => {
     completeTask: toggleTaskState,
     deleteTask,
   };
+};
+
+export const useTask = (repository: TaskRepository, id: string) => {
+  const [task, setTask] = useState<Task | null>(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadTask = async () => {
+      try {
+        const loadedTask = await repository.getById(id);
+        setTask(loadedTask);
+      } catch (err) {
+        console.error("Failed to load task:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadTask();
+  }, [repository, id]);
+
+  return { task, loading };
 };

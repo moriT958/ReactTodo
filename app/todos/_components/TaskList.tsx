@@ -1,6 +1,7 @@
-import type { Task } from "../lib/taskRepository";
+"use client";
+
+import type { Task } from "../_lib/taskRepository";
 import { TaskItem } from "./TaskItem";
-import styles from "./TaskList.module.css";
 
 type TaskListProps = {
   tasks: Task[];
@@ -16,11 +17,15 @@ export const TaskList = ({
   onDelete,
 }: TaskListProps) => {
   if (tasks.length === 0) {
-    return <p className={styles.emptyMessage}>タスクが存在しません</p>;
+    return (
+      <p className="py-10 px-6 text-center text-lg text-gray-500 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300 dark:bg-zinc-800 dark:border-zinc-600 dark:text-zinc-400">
+        タスクが存在しません
+      </p>
+    );
   }
 
   return (
-    <div className={styles.todoList}>
+    <div className="flex flex-col gap-3">
       {tasks.map((task) => (
         <TaskItem
           key={task.id}

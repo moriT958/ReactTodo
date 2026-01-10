@@ -1,8 +1,9 @@
+"use client";
+
 import type { Task, TaskRepository } from "./taskRepository";
 
 const STORAGE_KEY = "tasks";
 
-// localStorage を使用した TaskRepository インタフェースの実装
 export const newLocalStorageTaskRepository = (): TaskRepository => {
   return {
     getAll: async (): Promise<Task[]> => {
@@ -11,9 +12,15 @@ export const newLocalStorageTaskRepository = (): TaskRepository => {
       return tasks;
     },
 
+    getById: async (id: string): Promise<Task | null> => {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      const tasks: Task[] = stored ? JSON.parse(stored) : [];
+      return tasks.find((task) => task.id === id) || null;
+    },
+
     create: async (title: string): Promise<Task> => {
       const stored = localStorage.getItem(STORAGE_KEY);
-      const tasks = stored ? JSON.parse(stored) : []; // null check
+      const tasks = stored ? JSON.parse(stored) : [];
       const newTask: Task = {
         id: crypto.randomUUID(),
         title,
