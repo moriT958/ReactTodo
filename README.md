@@ -1,10 +1,3 @@
-# Todo アプリ 
+# Todo App
 
-React の勉強
-
-## 技術スタック
-
-- React 
-  - TypeScript
-  - CSS
-- Firebase
+Next.js (React) の練習として
